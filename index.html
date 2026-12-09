@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kibe on Safari | From Wild Trails to City Roads — Kenya</title>
+    <meta name="description" content="Plan a custom Kenyan safari, wildlife photography trip, or 4x4 vehicle hire with Kibe on Safari. Ask Zuri about Africa, Kenya, and our services." />
+    <meta name="theme-color" content="#1B3022" />
+    <link rel="icon" type="image/png" href="/assets/images/kibe-logo-icon.png?v=3" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kibe on Safari | Custom Kenya Safaris & Mobility" />
+    <meta property="og:description" content="Custom Kenyan safaris, wildlife experiences, and 4x4 mobility—without rigid packages." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" />
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        savanna: {
+                            950: '#0F1C14',
+                            900: '#1B3022',
+                            800: '#264230',
+                            700: '#335840',
+                            100: '#E8EFEA',
+                            50:  '#F4F8F5'
+                        },
+                        terracotta: {
+                            600: '#C85A3B',
+                            500: '#E07A5F',
+                            400: '#EA967F',
+                            100: '#FCECE8'
+                        },
+                        amberwarm: {
+                            600: '#B45309',
+                            500: '#D97706',
+                            100: '#FEF3C7'
+                        },
+                        sand: {
+                            50:  '#FAF9F6',
+                            100: '#F3F0E8',
+                            200: '#E6E0D2'
+                        },
+                        charcoal: '#1F2937'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(27, 48, 34, 0.08)',
+                        'glow': '0 12px 32px -6px rgba(217, 119, 6, 0.28)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #1F2937;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom Scrollbar for Chat */
+        .chat-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: #D1D5DB;
+            border-radius: 9999px;
+        }
+        .chat-scroll::-webkit-scrollbar-thumb:hover {
+            background: #9CA3AF;
+        }
+        /* Typing dots animation */
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amberwarm-500 selection:text-white">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-savanna-900 focus:shadow-lg">
+        Skip to main content
+    </a>
+
+    <!-- ==================== 1. NAVIGATION BAR ==================== -->
+    <header class="sticky top-0 z-40 bg-sand-50/85 backdrop-blur-md border-b border-sand-200/80 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2 sm:gap-3 group">
+                    <div class="w-10 h-10 shrink-0 rounded-2xl bg-sand-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        <img src="/assets/images/kibe-logo-icon.png?v=3" alt="" class="w-10 h-10 object-contain">
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-savanna-900 block leading-none">
+                            KIBE <span class="text-terracotta-500">ON SAFARI</span>
+                        </span>
+                        <span class="text-[10px] sm:text-[11px] font-medium tracking-wider uppercase text-gray-500 mt-1 block">
+                            From Wild Trails to City Roads
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
+                    <a href="#experiences" class="hover:text-savanna-900 transition-colors">Experiences</a>
+                    <a href="#safari-gallery" class="hover:text-savanna-900 transition-colors">Gallery</a>
+                    <a href="#mobility" class="hover:text-savanna-900 transition-colors">Mobility & Fleet</a>
+                    <a href="#how-it-works" class="hover:text-savanna-900 transition-colors">Our approach</a>
+                    <a href="#ai-concierge" class="hover:text-savanna-900 transition-colors flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amberwarm-500 animate-pulse"></span>
+                        AI Concierge
+                    </a>
+                    <a href="#contact" class="hover:text-savanna-900 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Primary CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="scrollToConcierge()" class="inline-flex items-center gap-2 bg-savanna-900 hover:bg-savanna-800 text-white text-xs sm:text-sm font-semibold px-3 sm:px-5 py-3 rounded-2xl shadow-sm hover:shadow-md transition-all active:scale-95">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amberwarm-500"></i>
+                        <span>Ask AI Concierge</span>
+                    </button>
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl border border-sand-200 bg-white text-savanna-900 hover:bg-sand-100">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-sand-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#experiences" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-800 hover:bg-sand-50">Experiences</a>
+            <a href="#safari-gallery" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-800 hover:bg-sand-50">Gallery</a>
+            <a href="#mobility" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-800 hover:bg-sand-50">Mobility & Fleet</a>
+            <a href="#how-it-works" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-800 hover:bg-sand-50">Our approach</a>
+            <a href="#ai-concierge" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-amberwarm-600 bg-amberwarm-100/50">AI Concierge</a>
+            <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-800 hover:bg-sand-50">Contact</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="main-content" tabindex="-1" aria-labelledby="hero-heading" class="relative isolate flex min-h-[calc(100svh-5rem)] items-end overflow-hidden bg-savanna-950 text-white">
+        <img
+            src="/assets/images/JK-4617.jpg"
+            alt="Elephants moving across an open savannah"
+            width="1800"
+            height="1200"
+            fetchpriority="high"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-savanna-950/85 via-savanna-950/45 to-savanna-950/10"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-savanna-950/75 via-transparent to-savanna-950/10"></div>
+
+        <div class="relative z-10 mx-auto w-full max-w-7xl px-4 pb-10 pt-28 sm:px-6 sm:pb-16 lg:px-8 lg:pb-20">
+            <div class="max-w-3xl">
+                <p class="mb-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-amberwarm-400">
+                    <span class="h-px w-8 bg-amberwarm-400"></span>
+                    Kenya • From wild trails to city roads
+                </p>
+                <h1 id="hero-heading" class="font-display text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl lg:text-7xl">
+                    Your Kenya.<br />
+                    <span class="text-amberwarm-400">Your own way.</span>
+                </h1>
+                <p class="mt-6 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">
+                    Build a safari around what moves you—wildlife, photography, open-road days, or a little of everything. No fixed packages; just a journey shaped around you.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-3">
+                    <a href="#experiences" class="inline-flex items-center gap-2 rounded-full bg-amberwarm-500 px-6 py-3.5 text-sm font-bold text-savanna-950 transition-colors hover:bg-amberwarm-400">
+                        Explore experiences
+                        <i data-lucide="arrow-down" class="h-4 w-4"></i>
+                    </a>
+                    <a href="#ai-concierge" class="inline-flex items-center gap-2 rounded-full border border-white/60 bg-white/10 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:bg-white/20">
+                        Plan with Zuri
+                        <i data-lucide="sparkles" class="h-4 w-4 text-amberwarm-400"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-12 flex items-center justify-between border-t border-white/30 pt-4 text-xs font-medium uppercase tracking-wider text-white/75 sm:mt-16">
+                <span>Tailor-made Kenyan safaris & mobility</span>
+                <a href="#safari-gallery" class="hidden items-center gap-2 transition-colors hover:text-white sm:inline-flex">
+                    See moments from the wild
+                    <i data-lucide="arrow-down" class="h-4 w-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. CORE PILLARS / EXPERIENCES ==================== -->
+    <section id="experiences" class="py-20 bg-white border-y border-sand-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-14">
+                <span class="text-xs font-bold tracking-widest uppercase text-terracotta-500 block mb-2">
+                    Wild experiences, your own pace
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-savanna-900 tracking-tight">
+                    What you can experience
+                </h2>
+                <p class="mt-3 text-gray-600 text-base sm:text-lg">
+                    Choose one experience or combine a few. From wildlife drives to Nairobi mobility, start with what matters to you and shape the rest around your trip.
+                </p>
+            </div>
+
+            <!-- 6 Pillars Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Pillar 1: Guided Game Drives -->
+                <div class="group bg-sand-50 hover:bg-white rounded-3xl p-7 border border-sand-200 hover:border-amberwarm-500/40 shadow-sm hover:shadow-soft transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-savanna-900 text-amberwarm-500 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                            <i data-lucide="binoculars" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-savanna-900 mb-2.5">Guided Game Drives</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            Tailor-made wildlife tracking across Maasai Mara, Amboseli, Tsavo, and Samburu at your own pace—no rushed schedules or crowded minibuses.
+                        </p>
+                    </div>
+                    <button onclick="inquireExperience('Guided Game Drives', 'I would like to plan a custom Guided Game Drive experience in Kenya. Can you recommend the best parks and schedule for my dates?')" class="inline-flex items-center gap-2 text-sm font-bold text-terracotta-600 group-hover:text-savanna-900 transition-colors cursor-pointer">
+                        <span>Inquire via AI</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+
+                <!-- Pillar 2: Photographic Expeditions -->
+                <div class="group bg-sand-50 hover:bg-white rounded-3xl p-7 border border-sand-200 hover:border-amberwarm-500/40 shadow-sm hover:shadow-soft transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-savanna-900 text-amberwarm-500 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                            <i data-lucide="camera" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-savanna-900 mb-2.5">Photographic Expeditions</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            Golden-hour positioning, open-roof 4x4 rigs with beanbag mounts, and expert naturalist guides built for wildlife and landscape storytellers.
+                        </p>
+                    </div>
+                    <button onclick="inquireExperience('Photographic Expeditions', 'I am interested in a custom Photographic Expedition with open-roof 4x4 positioning and golden-hour game drives. What do you suggest?')" class="inline-flex items-center gap-2 text-sm font-bold text-terracotta-600 group-hover:text-savanna-900 transition-colors cursor-pointer">
+                        <span>Inquire via AI</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+
+                <!-- Pillar 3: Wilderness Camping -->
+                <div class="group bg-sand-50 hover:bg-white rounded-3xl p-7 border border-sand-200 hover:border-amberwarm-500/40 shadow-sm hover:shadow-soft transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-savanna-900 text-amberwarm-500 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                            <i data-lucide="tent" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-savanna-900 mb-2.5">Wilderness Camping</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            Private riverside and savannah camp setups blending raw, starlit Kenyan wilderness with modern comfort, private chefs, and camp safety.
+                        </p>
+                    </div>
+                    <button onclick="inquireExperience('Wilderness Camping', 'Tell me about your custom Wilderness Camping setups—where can we camp privately and what comfort levels are available?')" class="inline-flex items-center gap-2 text-sm font-bold text-terracotta-600 group-hover:text-savanna-900 transition-colors cursor-pointer">
+                        <span>Inquire via AI</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+
+                <!-- Pillar 4: Cultural Immersions -->
+                <div class="group bg-sand-50 hover:bg-white rounded-3xl p-7 border border-sand-200 hover:border-amberwarm-500/40 shadow-sm hover:shadow-soft transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-savanna-900 text-amberwarm-500 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-savanna-900 mb-2.5">Cultural Immersions</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            Authentic, community-led visits celebrating Maasai, Samburu, and Swahili heritage, artisanal craft, and grassroots wildlife conservation.
+                        </p>
+                    </div>
+                    <button onclick="inquireExperience('Cultural Immersions', 'How can we weave authentic, community-led Cultural Immersions into our custom Kenyan itinerary?')" class="inline-flex items-center gap-2 text-sm font-bold text-terracotta-600 group-hover:text-savanna-900 transition-colors cursor-pointer">
+                        <span>Inquire via AI</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+
+                <!-- Pillar 5: Scenic Drives -->
+                <div class="group bg-sand-50 hover:bg-white rounded-3xl p-7 border border-sand-200 hover:border-amberwarm-500/40 shadow-sm hover:shadow-soft transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-savanna-900 text-amberwarm-500 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                            <i data-lucide="mountain" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-savanna-900 mb-2.5">Scenic Drives</h3>
+                        <p class="text-gray-600 text-sm leading-relaxed mb-6">
+                            Unhurried cross-country road journeys winding through the Great Rift Valley escarpments, freshwater lakes, tea highlands, and Chyulu Hills.
+                        </p>
+                    </div>
+                    <button onclick="inquireExperience('Scenic Drives', 'We love road trips! Suggest a custom Scenic Drive route through the Great Rift Valley, lakes, or Kenyan highlands.')" class="inline-flex items-center gap-2 text-sm font-bold text-terracotta-600 group-hover:text-savanna-900 transition-colors cursor-pointer">
+                        <span>Inquire via AI</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+
+                <!-- Pillar 6: Mobility & Fleet Hire -->
+                <div id="mobility" class="group bg-savanna-900 text-white rounded-3xl p-7 border border-savanna-800 shadow-soft transition-all flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-amberwarm-500/15 rounded-full blur-2xl pointer-events-none"></div>
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-amberwarm-500 text-savanna-950 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform">
+                            <i data-lucide="car-front" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2.5">Mobility & Fleet Hire</h3>
+                        <p class="text-savanna-100/85 text-sm leading-relaxed mb-6">
+                            Well-maintained 4x4 Safari Land Cruisers, executive SUVs, and Nairobi city sedans—available with vetted chauffeur-guides or vetted self-drive.
+                        </p>
+                    </div>
+                    <button onclick="inquireExperience('Mobility & Fleet Hire', 'I want to inquire about Mobility & Fleet Hire—specifically comparing 4x4 Safari Land Cruisers, executive SUVs, and city transfers.')" class="inline-flex items-center gap-2 text-sm font-bold text-amberwarm-400 hover:text-white transition-colors cursor-pointer">
+                        <span>Inquire via AI</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SAFARI PHOTO GALLERY ==================== -->
+    <section id="safari-gallery" aria-labelledby="gallery-heading" class="py-20 bg-sand-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5 mb-9">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold tracking-widest uppercase text-terracotta-500 block mb-2">
+                        Kenya, in the moment
+                    </span>
+                    <h2 id="gallery-heading" class="text-3xl sm:text-4xl font-extrabold text-savanna-900 tracking-tight">
+                        A glimpse of the wild
+                    </h2>
+                    <p class="mt-3 text-gray-600">
+                        A few of the encounters and landscapes that make every safari story its own.
+                    </p>
+                </div>
+                <a href="#ai-concierge" class="inline-flex items-center gap-2 text-sm font-bold text-terracotta-600 hover:text-savanna-900 transition-colors">
+                    Plan your own trip
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 auto-rows-[145px] sm:auto-rows-[190px] lg:auto-rows-[220px] gap-3 sm:gap-5">
+                <figure class="group relative col-span-2 row-span-2 overflow-hidden rounded-3xl bg-savanna-900">
+                    <img src="/assets/images/JK-4617.jpg" alt="Elephants moving together across the open savannah" width="1800" height="1200" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <figcaption class="absolute bottom-0 left-0 p-4 sm:p-6 text-white font-display font-bold text-base sm:text-lg">Elephants on the plains</figcaption>
+                </figure>
+
+                <figure class="group relative overflow-hidden rounded-3xl bg-savanna-900">
+                    <img src="/assets/images/TBC-5552.jpg" alt="A lion resting among rocky outcrops" width="1800" height="1286" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <figcaption class="absolute bottom-0 left-0 p-3 sm:p-4 text-white font-display font-bold text-sm sm:text-base">Lions among the rocks</figcaption>
+                </figure>
+
+                <figure class="group relative overflow-hidden rounded-3xl bg-savanna-900">
+                    <img src="/assets/images/JK-4552.jpg" alt="An elephant walking through green grass beside a white egret" width="1800" height="1200" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <figcaption class="absolute bottom-0 left-0 p-3 sm:p-4 text-white font-display font-bold text-sm sm:text-base">An elephant and an egret</figcaption>
+                </figure>
+
+                <figure class="group relative overflow-hidden rounded-3xl bg-savanna-900">
+                    <img src="/assets/images/JK-4932.jpg" alt="Two lions resting close together in the grass" width="1800" height="1440" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <figcaption class="absolute bottom-0 left-0 p-3 sm:p-4 text-white font-display font-bold text-sm sm:text-base">A quiet lion moment</figcaption>
+                </figure>
+
+                <figure class="group relative overflow-hidden rounded-3xl bg-savanna-900">
+                    <img src="/assets/images/JK-4802.jpg" alt="A giraffe standing beneath a broad acacia tree" width="1800" height="1200" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <figcaption class="absolute bottom-0 left-0 p-3 sm:p-4 text-white font-display font-bold text-sm sm:text-base">Beneath the acacia</figcaption>
+                </figure>
+
+                <figure class="group relative col-span-2 overflow-hidden rounded-3xl bg-savanna-900">
+                    <img src="/assets/images/JK-4875.jpg" alt="A hot-air balloon floating above the savannah with a safari vehicle below" width="1800" height="1440" loading="lazy" decoding="async" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <figcaption class="absolute bottom-0 left-0 p-4 sm:p-6 text-white font-display font-bold text-base sm:text-lg">A balloon over the savannah</figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE AI SAFARI & MOBILITY CONCIERGE ==================== -->
+    <section id="ai-concierge" class="py-20 lg:py-24 bg-sand-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amberwarm-100 text-amberwarm-600 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i data-lucide="bot" class="w-4 h-4"></i> Powered by Groq AI
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-savanna-900 tracking-tight">
+                        Zuri — Your AI Guide to Africa & Kibe on Safari
+                    </h2>
+                    <p class="mt-2 text-gray-600 max-w-2xl">
+                        Ask about Africa, Kenyan parks and travel, or anything on this website. Zuri can also help shape a custom safari or vehicle inquiry.
+                    </p>
+                    <p class="mt-2 text-sm text-gray-500 max-w-2xl">
+                        Zuri does not browse live updates. Confirm current prices, park conditions, visa rules, and travel advice with official or local sources.
+                    </p>
+                </div>
+
+                <!-- Populate the inquiry form from the conversation -->
+                <button 
+                    id="convert-to-inquiry-btn"
+                    onclick="convertChatToInquiry()" 
+                    class="inline-flex items-center justify-center gap-2.5 bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm px-6 py-4 rounded-2xl shadow-glow transition-all active:scale-95 shrink-0 cursor-pointer"
+                >
+                    <i data-lucide="file-check-2" class="w-5 h-5"></i>
+                    <span>Fill Inquiry Form from Chat</span>
+                </button>
+            </div>
+
+            <!-- Main Two-Column Concierge + Live Trip Brief Workspace -->
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left (7 Cols): Conversational Chat Interface -->
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-sand-200 shadow-soft overflow-hidden flex flex-col h-[620px]">
+                    <!-- Chat Header -->
+                    <div class="bg-savanna-900 text-white px-6 py-4 flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-savanna-800 border border-savanna-700 flex items-center justify-center text-amberwarm-500 relative">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                                <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-savanna-900"></span>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm sm:text-base">Zuri • Kibe on Safari AI</h3>
+                                <p class="text-xs text-savanna-100/75">Nairobi Trip Architect & Fleet Advisor</p>
+                            </div>
+                        </div>
+                        <button onclick="resetConversation()" title="Start Fresh Chat" class="text-xs text-savanna-100/80 hover:text-white bg-savanna-800 hover:bg-savanna-700 px-3 py-1.5 rounded-xl transition-colors flex items-center gap-1.5">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span>New Chat</span>
+                        </button>
+                    </div>
+
+                    <!-- Chat Messages Container -->
+                    <div id="chat-messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation with Zuri" class="flex-1 p-5 sm:p-6 overflow-y-auto chat-scroll space-y-4 bg-sand-50/40">
+                        <!-- Initial Welcome Message -->
+                        <div class="flex items-start gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-sand-100 flex items-center justify-center shrink-0 mt-0.5">
+                                <img src="/assets/images/kibe-logo-icon.png?v=3" alt="" class="w-7 h-7 object-contain">
+                            </div>
+                            <div class="bg-white border border-sand-200 rounded-2xl rounded-tl-sm p-4 text-sm text-gray-800 shadow-sm max-w-[85%] leading-relaxed">
+                                <p class="font-semibold text-savanna-900 mb-1">Jambo! Welcome to Kibe on Safari.</p>
+                                <p>Ask me about Africa, this website, or a trip in Kenya. If you're planning a safari, tell me:</p>
+                                <ul class="list-disc list-inside mt-2 space-y-1 text-gray-600">
+                                    <li>When are you planning to visit & for how many days?</li>
+                                    <li>How many travelers are in your group?</li>
+                                    <li>Are you looking for wildlife safaris, photographic rigs, or city & 4x4 vehicle hire?</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick-Starter Suggestion Chips -->
+                    <div class="px-5 py-2.5 bg-white border-t border-sand-100 flex items-center gap-2 overflow-x-auto no-scrollbar">
+                        <button type="button" onclick="sendQuickChip('What are the best Kenyan parks to visit in December?')" class="whitespace-nowrap text-xs font-medium bg-sand-50 hover:bg-amberwarm-100 text-savanna-900 border border-sand-200 px-3 py-1.5 rounded-full transition-colors">
+                            Best parks in December?
+                        </button>
+                        <button type="button" onclick="sendQuickChip('Compare a 4x4 Land Cruiser vs. a Safari Tour Van for Kenyan parks.')" class="whitespace-nowrap text-xs font-medium bg-sand-50 hover:bg-amberwarm-100 text-savanna-900 border border-sand-200 px-3 py-1.5 rounded-full transition-colors">
+                            4x4 Land Cruiser vs. Safari Van?
+                        </button>
+                        <button type="button" onclick="sendQuickChip('Build a 3-day custom itinerary from Nairobi for 2 adults.')" class="whitespace-nowrap text-xs font-medium bg-sand-50 hover:bg-amberwarm-100 text-savanna-900 border border-sand-200 px-3 py-1.5 rounded-full transition-colors">
+                            3-day custom itinerary from Nairobi
+                        </button>
+                        <button type="button" onclick="sendQuickChip('Quote options for a JKIA airport transfer + Lake Naivasha day trip.')" class="whitespace-nowrap text-xs font-medium bg-sand-50 hover:bg-amberwarm-100 text-savanna-900 border border-sand-200 px-3 py-1.5 rounded-full transition-colors">
+                            Airport transfer + Naivasha day trip
+                        </button>
+                        <button type="button" onclick="sendQuickChip('Give me an interesting overview of Africa’s Great Rift Valley.')" class="whitespace-nowrap text-xs font-medium bg-sand-50 hover:bg-amberwarm-100 text-savanna-900 border border-sand-200 px-3 py-1.5 rounded-full transition-colors">
+                            About the Great Rift Valley
+                        </button>
+                        <button type="button" onclick="sendQuickChip('What services does Kibe on Safari offer?')" class="whitespace-nowrap text-xs font-medium bg-sand-50 hover:bg-amberwarm-100 text-savanna-900 border border-sand-200 px-3 py-1.5 rounded-full transition-colors">
+                            What does this website offer?
+                        </button>
+                    </div>
+
+                    <!-- Chat Input Box -->
+                    <form id="concierge-chat-form" class="p-4 bg-white border-t border-sand-200 flex items-center gap-3">
+                        <input 
+                            type="text" 
+                            id="concierge-input" 
+                            maxlength="4000"
+                            aria-label="Ask Zuri about Africa, this website, or a trip"
+                            placeholder="Ask about Africa, this website, or a trip..." 
+                            autocomplete="off"
+                            class="flex-1 bg-sand-50 border border-sand-200 rounded-2xl px-4 py-3 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:border-savanna-900 focus:bg-white transition-all"
+                        />
+                        <button 
+                            type="submit" 
+                            id="concierge-send-btn"
+                            aria-label="Send message"
+                            class="w-11 h-11 rounded-2xl bg-savanna-900 hover:bg-savanna-800 text-white flex items-center justify-center shrink-0 transition-all disabled:opacity-50 cursor-pointer"
+                        >
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right (5 Cols): Official Custom Inquiry Form (Auto-Populated by AI) -->
+                <div id="inquiry-panel" class="lg:col-span-5 bg-white rounded-3xl border border-sand-200 shadow-soft p-6 sm:p-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amberwarm-600">Step 2 • Prepare Inquiry</span>
+                            <h3 class="text-xl font-extrabold text-savanna-900">Custom Trip & Mobility Brief</h3>
+                        </div>
+                        <span id="ai-sync-badge" class="hidden items-center gap-1 text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-full">
+                            <i data-lucide="sparkles" class="w-3 h-3"></i> AI Synced
+                        </span>
+                    </div>
+
+                    <p class="text-xs text-gray-500 mb-5 leading-relaxed">
+                        Chat with Zuri and choose <strong class="text-gray-700">"Fill Inquiry Form from Chat"</strong> to prefill the details. Preparing a WhatsApp draft does not send it; you must tap Send in WhatsApp.
+                    </p>
+
+                    <form id="official-inquiry-form" class="space-y-4">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="inq-name" class="block text-xs font-semibold text-gray-700 mb-1.5">Full Name *</label>
+                                <input type="text" id="inq-name" required placeholder="e.g., Amara Ochieng" class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-savanna-900 focus:bg-white" />
+                            </div>
+                            <div>
+                                <label for="inq-contact" class="block text-xs font-semibold text-gray-700 mb-1.5">Email or WhatsApp *</label>
+                                <input type="text" id="inq-contact" required placeholder="+254 7XX... or email" class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-savanna-900 focus:bg-white" />
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="inq-dates" class="block text-xs font-semibold text-gray-700 mb-1.5">Travel Dates / Window</label>
+                                <input type="text" id="inq-dates" placeholder="e.g., Dec 18 - Dec 22, 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-savanna-900 focus:bg-white" />
+                            </div>
+                            <div>
+                                <label for="inq-group" class="block text-xs font-semibold text-gray-700 mb-1.5">Group Size & Vehicle</label>
+                                <input type="text" id="inq-group" placeholder="e.g., 4 Adults, 4x4 Land Cruiser" class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-savanna-900 focus:bg-white" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1.5">Selected Interests</label>
+                            <div class="flex flex-wrap gap-1.5" id="interest-checkboxes">
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Guided Game Drives" class="peer sr-only" />
+                                    <span class="inline-block text-xs font-medium px-3 py-1.5 rounded-full border border-sand-200 bg-sand-50 text-gray-700 peer-checked:bg-savanna-900 peer-checked:text-white peer-checked:border-savanna-900 transition-all">Game Drives</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Photographic Safari" class="peer sr-only" />
+                                    <span class="inline-block text-xs font-medium px-3 py-1.5 rounded-full border border-sand-200 bg-sand-50 text-gray-700 peer-checked:bg-savanna-900 peer-checked:text-white peer-checked:border-savanna-900 transition-all">Photography</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Wilderness Camping" class="peer sr-only" />
+                                    <span class="inline-block text-xs font-medium px-3 py-1.5 rounded-full border border-sand-200 bg-sand-50 text-gray-700 peer-checked:bg-savanna-900 peer-checked:text-white peer-checked:border-savanna-900 transition-all">Camping</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Cultural Immersion" class="peer sr-only" />
+                                    <span class="inline-block text-xs font-medium px-3 py-1.5 rounded-full border border-sand-200 bg-sand-50 text-gray-700 peer-checked:bg-savanna-900 peer-checked:text-white peer-checked:border-savanna-900 transition-all">Culture</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Scenic Drives" class="peer sr-only" />
+                                    <span class="inline-block text-xs font-medium px-3 py-1.5 rounded-full border border-sand-200 bg-sand-50 text-gray-700 peer-checked:bg-savanna-900 peer-checked:text-white peer-checked:border-savanna-900 transition-all">Scenic Drives</span>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="checkbox" value="Mobility & Fleet Hire" class="peer sr-only" />
+                                    <span class="inline-block text-xs font-medium px-3 py-1.5 rounded-full border border-sand-200 bg-sand-50 text-gray-700 peer-checked:bg-savanna-900 peer-checked:text-white peer-checked:border-savanna-900 transition-all">4x4 / City Fleet</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="inq-brief" class="block text-xs font-semibold text-gray-700 mb-1.5">Trip Brief & Notes *</label>
+                            <textarea 
+                                id="inq-brief" 
+                                rows="4" 
+                                required
+                                placeholder="Your custom route, preferred parks, airport transfer needs, and special requests will appear here..."
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-savanna-900 focus:bg-white leading-relaxed"
+                            ></textarea>
+                        </div>
+
+                        <button 
+                            type="submit" 
+                            class="w-full inline-flex items-center justify-center gap-2 bg-savanna-900 hover:bg-savanna-800 text-white font-bold text-sm py-3.5 px-6 rounded-2xl shadow-sm transition-all active:scale-98 cursor-pointer"
+                        >
+                            <span>Prepare WhatsApp Message</span>
+                            <i data-lucide="send-horizontal" class="w-4 h-4 text-amberwarm-500"></i>
+                        </button>
+                    </form>
+
+                    <!-- Instant Confirmation State (Hidden initially) -->
+                    <div id="inquiry-confirmation" class="hidden text-center py-8 space-y-4">
+                        <div class="w-16 h-16 rounded-full bg-amberwarm-100 text-amberwarm-600 flex items-center justify-center mx-auto">
+                            <i data-lucide="message-circle" class="w-9 h-9"></i>
+                        </div>
+                        <h4 class="font-display font-extrabold text-xl text-savanna-900">Your WhatsApp Message Is Ready</h4>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Your inquiry has not been sent yet. Open WhatsApp below, review the draft, and tap Send to share it with the Nairobi team.
+                        </p>
+                        <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
+                            <button onclick="resetInquiryForm()" class="text-xs font-bold text-savanna-900 bg-sand-100 hover:bg-sand-200 px-4 py-2.5 rounded-xl transition-colors">
+                                Edit or Send Another Inquiry
+                            </button>
+                            <a id="whatsapp-share-btn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2.5 rounded-xl transition-colors">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span>Open WhatsApp to Send</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. THE KIBE WAY ==================== -->
+    <section id="how-it-works" class="py-16 sm:py-20 bg-white">
+        <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+            <figure class="group relative min-h-[360px] overflow-hidden rounded-[2rem] bg-savanna-900 sm:min-h-[480px]">
+                <img
+                    src="/assets/images/JK-4875.jpg"
+                    alt="A hot-air balloon floating above the savannah at sunrise"
+                    width="1800"
+                    height="1440"
+                    loading="lazy"
+                    decoding="async"
+                    class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-savanna-950/70 via-transparent to-transparent"></div>
+                <figcaption class="absolute bottom-6 left-6 text-sm font-medium text-white">Let the landscape set the pace.</figcaption>
+            </figure>
+
+            <div class="max-w-xl">
+                <span class="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-terracotta-600">The Kibe way</span>
+                <h2 class="font-display text-3xl font-extrabold leading-tight tracking-tight text-savanna-900 sm:text-4xl">
+                    A Kenya journey shaped around you.
+                </h2>
+                <p class="mt-4 leading-relaxed text-gray-600">
+                    Start with what you want to see and how you want to travel. Combine wildlife drives, photography, cultural visits, scenic routes, or city mobility into a trip that feels like yours.
+                </p>
+
+                <ol class="mt-8 space-y-5">
+                    <li class="flex gap-4">
+                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amberwarm-100 text-sm font-bold text-amberwarm-600">1</span>
+                        <div>
+                            <h3 class="font-bold text-savanna-900">Share the basics</h3>
+                            <p class="mt-1 text-sm leading-relaxed text-gray-600">Tell us your dates, group size, interests, and preferred pace.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amberwarm-100 text-sm font-bold text-amberwarm-600">2</span>
+                        <div>
+                            <h3 class="font-bold text-savanna-900">Explore your options</h3>
+                            <p class="mt-1 text-sm leading-relaxed text-gray-600">Ask Zuri about Kenya, experiences, routes, or the services on this site.</p>
+                        </div>
+                    </li>
+                    <li class="flex gap-4">
+                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amberwarm-100 text-sm font-bold text-amberwarm-600">3</span>
+                        <div>
+                            <h3 class="font-bold text-savanna-900">Send a tailored inquiry</h3>
+                            <p class="mt-1 text-sm leading-relaxed text-gray-600">Review your trip brief, then choose when to share it with the Nairobi team.</p>
+                        </div>
+                    </li>
+                </ol>
+
+                <a href="#ai-concierge" class="mt-8 inline-flex items-center gap-2 rounded-full bg-savanna-900 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-savanna-800">
+                    Start planning
+                    <i data-lucide="arrow-right" class="h-4 w-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT CALL TO ACTION ==================== -->
+    <section class="relative isolate overflow-hidden bg-savanna-950 py-16 text-white sm:py-20">
+        <img
+            src="/assets/images/JK-4802.jpg"
+            alt=""
+            width="1800"
+            height="1200"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-30"
+        />
+        <div class="absolute inset-0 -z-10 bg-gradient-to-r from-savanna-950 via-savanna-950/90 to-savanna-950/45"></div>
+        <div class="mx-auto flex max-w-7xl flex-col gap-8 px-4 sm:px-6 md:flex-row md:items-end md:justify-between lg:px-8">
+            <div class="max-w-2xl">
+                <span class="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-amberwarm-400">Your next story starts here</span>
+                <h2 class="font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Where will Kenya take you?</h2>
+                <p class="mt-4 max-w-xl leading-relaxed text-savanna-100/85">
+                    Tell us what you have in mind. Explore the possibilities with Zuri, then prepare a personal inquiry when you are ready.
+                </p>
+            </div>
+            <div class="flex shrink-0 flex-wrap gap-3">
+                <a href="#ai-concierge" class="inline-flex items-center gap-2 rounded-full bg-amberwarm-500 px-6 py-3.5 text-sm font-bold text-savanna-950 transition-colors hover:bg-amberwarm-400">
+                    Plan with Zuri
+                    <i data-lucide="sparkles" class="h-4 w-4"></i>
+                </a>
+                <a href="https://wa.me/254768554146?text=Jambo%20Kibe%20on%20Safari!%20I'd%20like%20to%20plan%20a%20custom%20Kenya%20trip%20or%20vehicle%20hire." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-full border border-white/50 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-white/10">
+                    WhatsApp us
+                    <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. MODERN STARTUP FOOTER ==================== -->
+    <footer id="contact" class="bg-sand-100 border-t border-sand-200 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-sand-200">
+                <!-- Brand Col -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-sand-50 flex items-center justify-center">
+                            <img src="/assets/images/kibe-logo-icon.png?v=3" alt="" class="w-10 h-10 object-contain">
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-savanna-900">
+                            KIBE <span class="text-terracotta-500">ON SAFARI</span>
+                        </span>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed max-w-sm">
+                        From wild trails to city roads. A modern Kenyan travel and mobility startup crafting 100% bespoke safaris, photographic expeditions, and executive fleet solutions—never rigid packages.
+                    </p>
+                    <div class="pt-2">
+                        <a href="https://wa.me/254768554146?text=Jambo%20Kibe%20on%20Safari!%20I'd%20like%20to%20plan%20a%20custom%20Kenya%20trip%20or%20vehicle%20hire." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-savanna-900 hover:bg-savanna-800 text-white text-xs font-bold px-4 py-3 rounded-xl transition-colors">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                            <span>Chat with Nairobi Desk on WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Navigation Col -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-savanna-900">Explore</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-600">
+                        <li><a href="#experiences" class="hover:text-savanna-900">Guided Game Drives</a></li>
+                        <li><a href="#experiences" class="hover:text-savanna-900">Photographic Expeditions</a></li>
+                        <li><a href="#experiences" class="hover:text-savanna-900">Wilderness Camping</a></li>
+                        <li><a href="#mobility" class="hover:text-savanna-900">4x4 & City Fleet Hire</a></li>
+                        <li><a href="#ai-concierge" class="hover:text-savanna-900 font-semibold text-amberwarm-600">AI Safari Concierge</a></li>
+                    </ul>
+                </div>
+
+                <!-- Nairobi HQ Col -->
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-savanna-900">Nairobi Operations HQ</h4>
+                    <ul class="space-y-3 text-sm text-gray-600">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-terracotta-500 shrink-0 mt-1"></i>
+                            <span>Karen / Lang'ata Road Hub, Near Wilson Airport, Nairobi, Kenya</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-terracotta-500 shrink-0"></i>
+                            <a href="tel:+254768554146" class="hover:text-savanna-900">+254 768 554 146 (Call or WhatsApp)</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-terracotta-500 shrink-0"></i>
+                            <a href="mailto:hello@kibeonsafari.co.ke" class="hover:text-savanna-900">hello@kibeonsafari.co.ke</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>© 2026 Kibe on Safari Ltd. Nairobi, Kenya. All rights reserved.</p>
+                <p>Bespoke Safaris • Zero Rigid Packages • Powered by Groq AI</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FLOATING QUICK-CHAT WIDGET BUTTON & DRAWER ==================== -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+        <!-- Floating Mini-Drawer -->
+        <div id="floating-chat-drawer" role="dialog" aria-label="Quick chat with Zuri" class="hidden mb-3 w-[calc(100vw-2.5rem)] max-w-[380px] sm:w-[380px] bg-white rounded-3xl border border-sand-200 shadow-2xl overflow-hidden flex flex-col">
+            <div class="bg-savanna-900 text-white px-4 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-amberwarm-500 text-savanna-950 flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </div>
+                    <div>
+                        <p class="font-display font-bold text-xs">Zuri • Quick AI Concierge</p>
+                        <p class="text-[11px] text-savanna-100/75">Ask about Africa, Kenya, or this website</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1">
+                    <button onclick="expandFloatingToMain()" title="Expand to Full Workspace" class="p-1.5 rounded-lg hover:bg-savanna-800 text-savanna-100">
+                        <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="toggleFloatingChat()" title="Close" class="p-1.5 rounded-lg hover:bg-savanna-800 text-savanna-100">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="floating-chat-messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="Quick conversation with Zuri" class="p-4 h-64 overflow-y-auto chat-scroll space-y-3 bg-sand-50/60 text-xs">
+                <div class="bg-white border border-sand-200 rounded-2xl p-3 text-gray-700 shadow-sm">
+                    Ask me about Africa, Kibe on Safari, Kenyan travel, or custom safari planning.
+                </div>
+            </div>
+
+            <form id="floating-chat-form" class="p-3 bg-white border-t border-sand-200 flex items-center gap-2">
+                <input 
+                    type="text" 
+                    id="floating-chat-input" 
+                    maxlength="4000"
+                    aria-label="Ask Zuri about Africa, Kenya, or this website"
+                    placeholder="Type your question..." 
+                    class="flex-1 bg-sand-50 border border-sand-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-savanna-900"
+                />
+                <button type="submit" aria-label="Send message" class="w-9 h-9 rounded-xl bg-savanna-900 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- Floating Trigger Pill -->
+        <button 
+            id="floating-chat-toggle"
+            onclick="toggleFloatingChat()" 
+            aria-controls="floating-chat-drawer"
+            aria-expanded="false"
+            aria-label="Open or close quick chat with Zuri"
+            class="group inline-flex items-center gap-2.5 bg-savanna-900 hover:bg-savanna-800 text-white px-5 py-3.5 rounded-full shadow-xl border border-savanna-700 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+        >
+            <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amberwarm-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amberwarm-500"></span>
+            </span>
+            <span class="font-display font-bold text-xs sm:text-sm">Ask AI Safari Concierge</span>
+            <i data-lucide="message-square" class="w-4 h-4 text-amberwarm-400"></i>
+        </button>
+    </div>
+
+    <!-- ==================== JAVASCRIPT: AI & INTERACTIVITY ==================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('hidden') === false;
+            mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Shared Conversation History for Main & Floating Chat
+        let conversationHistory = [];
+        let isGenerating = false;
+
+        async function callAssistant(task, data) {
+            const response = await fetch("/api/assistant", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ task, ...data })
+            });
+            const result = await response.json();
+            if (!response.ok) {
+                throw new Error(result.error || `Assistant request failed (${response.status}).`);
+            }
+            if (typeof result.text !== "string" || !result.text.trim()) {
+                throw new Error("The assistant returned an empty response.");
+            }
+            return result.text;
+        }
+
+        // Format simple markdown-like text to clean HTML safely
+        function formatMessageHTML(rawText) {
+            const escaped = rawText
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;");
+
+            // Bold **text**
+            let formatted = escaped.replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-savanna-900">$1</strong>');
+            
+            // Bullet lines starting with * or -
+            const lines = formatted.split('\n');
+            let inList = false;
+            let out = [];
+
+            for (let line of lines) {
+                const trimmed = line.trim();
+                if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+                    if (!inList) {
+                        out.push('<ul class="list-disc list-inside space-y-1 my-1.5 text-gray-700">');
+                        inList = true;
+                    }
+                    out.push(`<li>${trimmed.substring(2)}</li>`);
+                } else {
+                    if (inList) {
+                        out.push('</ul>');
+                        inList = false;
+                    }
+                    if (trimmed.length > 0) {
+                        out.push(`<p class="mb-2 last:mb-0">${trimmed}</p>`);
+                    }
+                }
+            }
+            if (inList) out.push('</ul>');
+            return out.join('');
+        }
+
+        // Render message into both Main Chat and Floating Drawer
+        function appendChatMessage(role, text) {
+            const mainContainer = document.getElementById('chat-messages');
+            const floatContainer = document.getElementById('floating-chat-messages');
+
+            // Main Chat Bubble
+            const mainWrapper = document.createElement('div');
+            if (role === 'user') {
+                mainWrapper.className = 'flex items-start justify-end gap-3';
+                mainWrapper.innerHTML = `
+                    <div class="bg-savanna-900 text-white rounded-2xl rounded-tr-sm px-4 py-3 text-sm shadow-sm max-w-[82%] leading-relaxed">
+                        ${formatMessageHTML(text).replace(/text-savanna-900/g, 'text-amberwarm-300')}
+                    </div>
+                `;
+            } else {
+                mainWrapper.className = 'flex items-start gap-3';
+                mainWrapper.innerHTML = `
+                    <div class="w-8 h-8 rounded-xl bg-sand-100 flex items-center justify-center shrink-0 mt-0.5">
+                        <img src="/assets/images/kibe-logo-icon.png?v=3" alt="" class="w-7 h-7 object-contain">
+                    </div>
+                    <div class="bg-white border border-sand-200 rounded-2xl rounded-tl-sm p-4 text-sm text-gray-800 shadow-sm max-w-[85%] leading-relaxed">
+                        ${formatMessageHTML(text)}
+                    </div>
+                `;
+            }
+            mainContainer.appendChild(mainWrapper);
+            mainContainer.scrollTop = mainContainer.scrollHeight;
+
+            // Floating Mini-Chat Bubble
+            const floatWrapper = document.createElement('div');
+            if (role === 'user') {
+                floatWrapper.className = 'flex justify-end';
+                floatWrapper.innerHTML = `
+                    <div class="bg-savanna-900 text-white rounded-2xl rounded-tr-sm px-3 py-2 max-w-[85%] leading-relaxed">
+                        ${formatMessageHTML(text).replace(/text-savanna-900/g, 'text-amberwarm-300')}
+                    </div>
+                `;
+            } else {
+                floatWrapper.className = 'flex justify-start';
+                floatWrapper.innerHTML = `
+                    <div class="bg-white border border-sand-200 rounded-2xl rounded-tl-sm p-3 text-gray-700 shadow-sm max-w-[90%] leading-relaxed">
+                        ${formatMessageHTML(text)}
+                    </div>
+                `;
+            }
+            floatContainer.appendChild(floatWrapper);
+            floatContainer.scrollTop = floatContainer.scrollHeight;
+
+            lucide.createIcons();
+        }
+
+        // Show / Hide Typing Indicator
+        function setTypingIndicator(show) {
+            const existingMain = document.getElementById('main-typing');
+            const existingFloat = document.getElementById('float-typing');
+            if (existingMain) existingMain.remove();
+            if (existingFloat) existingFloat.remove();
+
+            if (show) {
+                const mainContainer = document.getElementById('chat-messages');
+                const mainTyping = document.createElement('div');
+                mainTyping.id = 'main-typing';
+                mainTyping.className = 'flex items-start gap-3';
+                mainTyping.innerHTML = `
+                    <div class="w-8 h-8 rounded-xl bg-sand-100 flex items-center justify-center shrink-0">
+                        <img src="/assets/images/kibe-logo-icon.png?v=3" alt="" class="w-7 h-7 object-contain">
+                    </div>
+                    <div class="bg-white border border-sand-200 rounded-2xl rounded-tl-sm px-4 py-3.5 shadow-sm flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-amberwarm-500 typing-dot"></span>
+                        <span class="w-2 h-2 rounded-full bg-amberwarm-500 typing-dot"></span>
+                        <span class="w-2 h-2 rounded-full bg-amberwarm-500 typing-dot"></span>
+                    </div>
+                `;
+                mainContainer.appendChild(mainTyping);
+                mainContainer.scrollTop = mainContainer.scrollHeight;
+
+                const floatContainer = document.getElementById('floating-chat-messages');
+                const floatTyping = document.createElement('div');
+                floatTyping.id = 'float-typing';
+                floatTyping.className = 'bg-white border border-sand-200 rounded-2xl px-3 py-2.5 w-16 flex items-center gap-1';
+                floatTyping.innerHTML = `
+                    <span class="w-1.5 h-1.5 rounded-full bg-amberwarm-500 typing-dot"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-amberwarm-500 typing-dot"></span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-amberwarm-500 typing-dot"></span>
+                `;
+                floatContainer.appendChild(floatTyping);
+                floatContainer.scrollTop = floatContainer.scrollHeight;
+                lucide.createIcons();
+            }
+        }
+
+        // Core function to send a message to Zuri
+        async function handleUserMessage(userText) {
+            const trimmed = userText.trim();
+            if (!trimmed || isGenerating) return;
+
+            isGenerating = true;
+            document.getElementById('concierge-send-btn').disabled = true;
+
+            appendChatMessage('user', trimmed);
+            conversationHistory.push({
+                role: 'user',
+                parts: [{ text: trimmed }]
+            });
+
+            setTypingIndicator(true);
+
+            try {
+                const reply = await callAssistant("chat", {
+                    contents: conversationHistory.slice(-12)
+                });
+                setTypingIndicator(false);
+
+                conversationHistory.push({
+                    role: 'model',
+                    parts: [{ text: reply }]
+                });
+
+                appendChatMessage('model', reply);
+            } catch (error) {
+                setTypingIndicator(false);
+                const message = error instanceof Error ? error.message : "An unexpected error occurred.";
+                appendChatMessage('model', `Pole! I couldn't get an answer just now: ${message} You can try again or convert your chat into an inquiry.`);
+            } finally {
+                isGenerating = false;
+                document.getElementById('concierge-send-btn').disabled = false;
+            }
+        }
+
+        // Main Chat Form Listener
+        document.getElementById('concierge-chat-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('concierge-input');
+            const text = input.value;
+            input.value = '';
+            handleUserMessage(text);
+        });
+
+        // Floating Chat Form Listener
+        document.getElementById('floating-chat-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('floating-chat-input');
+            const text = input.value;
+            input.value = '';
+            handleUserMessage(text);
+        });
+
+        // Quick Starter Chips in Chat
+        function sendQuickChip(promptText) {
+            handleUserMessage(promptText);
+        }
+
+        // Pillar Card "Inquire via AI" Trigger
+        function inquireExperience(experienceName, promptText) {
+            // Also check the matching interest box in the inquiry form
+            document.querySelectorAll('#interest-checkboxes input[type="checkbox"]').forEach(cb => {
+                if (experienceName.toLowerCase().includes(cb.value.toLowerCase().split(' ')[0])) {
+                    cb.checked = true;
+                }
+            });
+            scrollToConcierge();
+            handleUserMessage(promptText);
+        }
+
+        // Smooth Scroll to Concierge
+        function scrollToConcierge() {
+            const el = document.getElementById('ai-concierge');
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Floating Chat Toggle & Expand
+        function toggleFloatingChat() {
+            const drawer = document.getElementById('floating-chat-drawer');
+            const isOpen = drawer.classList.toggle('hidden') === false;
+            document.getElementById('floating-chat-toggle').setAttribute('aria-expanded', String(isOpen));
+            if (!drawer.classList.contains('hidden')) {
+                document.getElementById('floating-chat-input').focus();
+            }
+        }
+
+        function expandFloatingToMain() {
+            document.getElementById('floating-chat-drawer').classList.add('hidden');
+            document.getElementById('floating-chat-toggle').setAttribute('aria-expanded', 'false');
+            scrollToConcierge();
+            document.getElementById('concierge-input').focus();
+        }
+
+        // Reset Chat Conversation
+        function resetConversation() {
+            conversationHistory = [];
+            const mainContainer = document.getElementById('chat-messages');
+            mainContainer.innerHTML = `
+                <div class="flex items-start gap-3">
+                    <div class="w-8 h-8 rounded-xl bg-sand-100 flex items-center justify-center shrink-0 mt-0.5">
+                        <img src="/assets/images/kibe-logo-icon.png?v=3" alt="" class="w-7 h-7 object-contain">
+                    </div>
+                    <div class="bg-white border border-sand-200 rounded-2xl rounded-tl-sm p-4 text-sm text-gray-800 shadow-sm max-w-[85%] leading-relaxed">
+                        <p class="font-semibold text-savanna-900 mb-1">Fresh canvas ready!</p>
+                        <p>Ask about Africa, Kibe on Safari, or a Kenyan trip. For a custom safari, share your dates, group size, and interests.</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('floating-chat-messages').innerHTML = `
+                <div class="bg-white border border-sand-200 rounded-2xl p-3 text-gray-700 shadow-sm">
+                    Fresh chat started! Ask me about Africa, this website, or a Kenyan safari.
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        // ==================== CONVERT CHAT TO OFFICIAL INQUIRY (STRUCTURED JSON EXTRACTION) ====================
+        async function convertChatToInquiry() {
+            const btn = document.getElementById('convert-to-inquiry-btn');
+            const originalHTML = btn.innerHTML;
+            const inquiryPanel = document.getElementById('inquiry-panel');
+
+            // Scroll smoothly to the inquiry form on mobile/tablet
+            inquiryPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            if (conversationHistory.length === 0) {
+                document.getElementById('inq-brief').value = "Custom Kenya Safari & Mobility Inquiry — looking for tailored itinerary and vehicle recommendations.";
+                document.getElementById('inq-brief').focus();
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i><span>Summarizing Trip Brief...</span>`;
+            lucide.createIcons();
+
+            try {
+                const transcript = conversationHistory
+                    .map(turn => `${turn.role === 'user' ? 'Traveler' : 'Zuri AI'}: ${turn.parts[0].text}`)
+                    .join('\n\n');
+
+                const rawJson = await callAssistant("summarize", { transcript });
+                const parsed = JSON.parse(rawJson);
+
+                if (parsed.travelDates) document.getElementById('inq-dates').value = parsed.travelDates;
+                if (parsed.groupAndVehicle) document.getElementById('inq-group').value = parsed.groupAndVehicle;
+                if (parsed.tripBrief) document.getElementById('inq-brief').value = parsed.tripBrief;
+
+                // Match checkboxes
+                if (Array.isArray(parsed.interests)) {
+                    const lowerInterests = parsed.interests.map(i => i.toLowerCase());
+                    document.querySelectorAll('#interest-checkboxes input[type="checkbox"]').forEach(cb => {
+                        const val = cb.value.toLowerCase();
+                        cb.checked = lowerInterests.some(item => item.includes(val.split(' ')[0]) || val.includes(item.split(' ')[0]));
+                    });
+                }
+
+                // Show AI Synced badge
+                const syncBadge = document.getElementById('ai-sync-badge');
+                syncBadge.classList.remove('hidden');
+                syncBadge.classList.add('inline-flex');
+
+                // Highlight Name field for quick completion
+                document.getElementById('inq-name').focus();
+            } catch (err) {
+                console.error("Could not summarize the inquiry with Zuri:", err);
+                const userNotes = conversationHistory
+                    .filter(t => t.role === 'user')
+                    .map(t => "• " + t.parts[0].text)
+                    .join("\n");
+                document.getElementById('inq-brief').value = `Custom Inquiry Summary:\n${userNotes}`;
+                window.alert("Zuri couldn't summarize the conversation. Your messages were copied into the inquiry brief so you can still submit it.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = originalHTML;
+                lucide.createIcons();
+            }
+        }
+
+        // Prepare a WhatsApp inquiry draft
+        document.getElementById('official-inquiry-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('inq-name').value.trim();
+            const contact = document.getElementById('inq-contact').value.trim();
+            const dates = document.getElementById('inq-dates').value.trim();
+            const group = document.getElementById('inq-group').value.trim();
+            const brief = document.getElementById('inq-brief').value.trim();
+
+            const selectedInterests = Array.from(document.querySelectorAll('#interest-checkboxes input[type="checkbox"]:checked'))
+                .map(cb => cb.value)
+                .join(', ');
+
+            // Prepare a WhatsApp draft; the visitor must send it from WhatsApp.
+            const waText = encodeURIComponent(
+                `Jambo Kibe on Safari! I would like to make a custom inquiry.\n` +
+                `Name: ${name}\n` +
+                `Dates: ${dates || 'Flexible'}\n` +
+                `Group/Fleet: ${group || 'TBD'}\n` +
+                `Interests: ${selectedInterests || 'Custom Safari & Mobility'}\n` +
+                `Brief: ${brief}`
+            );
+            document.getElementById('whatsapp-share-btn').href = `https://wa.me/254768554146?text=${waText}`;
+
+            // Toggle confirmation view
+            document.getElementById('official-inquiry-form').classList.add('hidden');
+            document.getElementById('inquiry-confirmation').classList.remove('hidden');
+            lucide.createIcons();
+        });
+
+        function resetInquiryForm() {
+            document.getElementById('inquiry-confirmation').classList.add('hidden');
+            document.getElementById('official-inquiry-form').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
