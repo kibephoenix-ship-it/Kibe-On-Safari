@@ -19,4 +19,6 @@ The `.env` file is ignored by Git so it won't be committed, but it stores the ke
 
 The default model is `openai/gpt-oss-20b`; set `GROQ_MODEL` in `.env` to select another model available to your account. Groq limits and prices depend on the model and account. Check [current model pricing and availability](https://console.groq.com/docs/models) before use; don't assume the default model is free.
 
-Zuri can answer general questions about Africa and questions grounded in the website. It has no live web browsing, so users should verify changing details such as visa rules, travel advisories, park conditions, and prices with official or local sources.
+Zuri can answer general questions about Africa and questions grounded in the website. It has no live web browsing, so users should verify changing details such as visa rules, travel advisories, park conditions, and prices with official or local sources. The inquiry form prepares a WhatsApp draft; the visitor must review and send it themselves. Availability and prices are confirmed directly with the team.
+
+The page's Open Graph and Twitter preview images use the local elephant photo. Once the site has a public domain, set both `og:image` and `twitter:image` in `index.html` to its absolute HTTPS image URL so social platforms can reliably load the preview.

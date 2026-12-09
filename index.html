@@ -10,7 +10,13 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Kibe on Safari | Custom Kenya Safaris & Mobility" />
     <meta property="og:description" content="Custom Kenyan safaris, wildlife experiences, and 4x4 mobility—without rigid packages." />
-    <meta property="og:image" content="https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" />
+    <meta property="og:image" content="/assets/images/JK-4617.jpg" />
+    <meta property="og:image:alt" content="Elephants moving across an open savannah in Kenya" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kibe on Safari | Custom Kenya Safaris & Mobility" />
+    <meta name="twitter:description" content="Custom Kenyan safaris, wildlife experiences, and 4x4 mobility—without rigid packages." />
+    <meta name="twitter:image" content="/assets/images/JK-4617.jpg" />
+    <meta name="twitter:image:alt" content="Elephants moving across an open savannah in Kenya" />
     
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,6 +106,17 @@
             0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
             40% { transform: scale(1); opacity: 1; }
         }
+        .mobile-contact-bar {
+            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+        }
+        .mobile-contact-bar.is-hidden {
+            display: none;
+        }
+        @media (max-width: 1023px) {
+            body {
+                padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
+            }
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-amberwarm-500 selection:text-white">
@@ -127,7 +144,7 @@
                 </a>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-700">
                     <a href="#experiences" class="hover:text-savanna-900 transition-colors">Experiences</a>
                     <a href="#safari-gallery" class="hover:text-savanna-900 transition-colors">Gallery</a>
                     <a href="#mobility" class="hover:text-savanna-900 transition-colors">Mobility & Fleet</a>
@@ -145,7 +162,7 @@
                         <i data-lucide="sparkles" class="w-4 h-4 text-amberwarm-500"></i>
                         <span>Ask AI Concierge</span>
                     </button>
-                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl border border-sand-200 bg-white text-savanna-900 hover:bg-sand-100">
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl border border-sand-200 bg-white text-savanna-900 hover:bg-sand-100">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -153,7 +170,7 @@
         </div>
 
         <!-- Mobile Dropdown Nav -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-sand-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-sand-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
             <a href="#experiences" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-800 hover:bg-sand-50">Experiences</a>
             <a href="#safari-gallery" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-800 hover:bg-sand-50">Gallery</a>
             <a href="#mobility" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-800 hover:bg-sand-50">Mobility & Fleet</a>
@@ -462,6 +479,7 @@
                                     <li>When are you planning to visit & for how many days?</li>
                                     <li>How many travelers are in your group?</li>
                                     <li>Are you looking for wildlife safaris, photographic rigs, or city & 4x4 vehicle hire?</li>
+                                    <li>Do you have a budget range in mind? (Optional)</li>
                                 </ul>
                             </div>
                         </div>
@@ -524,30 +542,39 @@
                     </div>
 
                     <p class="text-xs text-gray-500 mb-5 leading-relaxed">
-                        Chat with Zuri and choose <strong class="text-gray-700">"Fill Inquiry Form from Chat"</strong> to prefill the details. Preparing a WhatsApp draft does not send it; you must tap Send in WhatsApp.
+                        Chat with Zuri and choose <strong class="text-gray-700">"Fill Inquiry Form from Chat"</strong> to prefill the details. Your inquiry is not a booking; review the WhatsApp draft and tap Send to share it with the team.
+                    </p>
+                    <p class="text-xs text-gray-600 mb-5">
+                        Prefer to talk to a person?
+                        <a href="https://wa.me/254768554146?text=Jambo%20Kibe%20on%20Safari!%20I%27d%20like%20to%20speak%20with%20someone%20about%20a%20custom%20trip." target="_blank" rel="noopener noreferrer" class="font-semibold text-emerald-700 underline underline-offset-2 hover:text-emerald-800">WhatsApp the Nairobi team</a>.
                     </p>
 
                     <form id="official-inquiry-form" class="space-y-4">
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
                                 <label for="inq-name" class="block text-xs font-semibold text-gray-700 mb-1.5">Full Name *</label>
-                                <input type="text" id="inq-name" required placeholder="e.g., Amara Ochieng" class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-savanna-900 focus:bg-white" />
+                                <input type="text" id="inq-name" name="name" autocomplete="name" maxlength="120" required placeholder="e.g., Amara Ochieng" class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-savanna-900 focus:bg-white" />
                             </div>
                             <div>
                                 <label for="inq-contact" class="block text-xs font-semibold text-gray-700 mb-1.5">Email or WhatsApp *</label>
-                                <input type="text" id="inq-contact" required placeholder="+254 7XX... or email" class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-savanna-900 focus:bg-white" />
+                                <input type="text" id="inq-contact" name="contact" maxlength="160" required placeholder="+254 7XX... or email" class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-savanna-900 focus:bg-white" />
                             </div>
                         </div>
 
                         <div class="grid sm:grid-cols-2 gap-4">
                             <div>
                                 <label for="inq-dates" class="block text-xs font-semibold text-gray-700 mb-1.5">Travel Dates / Window</label>
-                                <input type="text" id="inq-dates" placeholder="e.g., Dec 18 - Dec 22, 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-savanna-900 focus:bg-white" />
+                                <input type="text" id="inq-dates" name="dates" maxlength="160" placeholder="e.g., Dec 18 - Dec 22, 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-savanna-900 focus:bg-white" />
                             </div>
                             <div>
                                 <label for="inq-group" class="block text-xs font-semibold text-gray-700 mb-1.5">Group Size & Vehicle</label>
-                                <input type="text" id="inq-group" placeholder="e.g., 4 Adults, 4x4 Land Cruiser" class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-savanna-900 focus:bg-white" />
+                                <input type="text" id="inq-group" name="group" maxlength="160" placeholder="e.g., 4 Adults, 4x4 Land Cruiser" class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-savanna-900 focus:bg-white" />
                             </div>
+                        </div>
+
+                        <div>
+                            <label for="inq-budget" class="block text-xs font-semibold text-gray-700 mb-1.5">Approximate budget (optional)</label>
+                            <input type="text" id="inq-budget" name="budget" maxlength="120" placeholder="e.g., a range per person or total, or flexible" class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-savanna-900 focus:bg-white" />
                         </div>
 
                         <div>
@@ -585,6 +612,8 @@
                             <textarea 
                                 id="inq-brief" 
                                 rows="4" 
+                                maxlength="3000"
+                                name="brief"
                                 required
                                 placeholder="Your custom route, preferred parks, airport transfer needs, and special requests will appear here..."
                                 class="w-full px-3.5 py-2.5 rounded-xl bg-sand-50 border border-sand-200 text-sm focus:outline-none focus:border-savanna-900 focus:bg-white leading-relaxed"
@@ -607,7 +636,7 @@
                         </div>
                         <h4 class="font-display font-extrabold text-xl text-savanna-900">Your WhatsApp Message Is Ready</h4>
                         <p class="text-sm text-gray-600 leading-relaxed">
-                            Your inquiry has not been sent yet. Open WhatsApp below, review the draft, and tap Send to share it with the Nairobi team.
+                            Your inquiry is not sent or booked until you open WhatsApp and tap Send. The team can then confirm availability and pricing with you.
                         </p>
                         <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center">
                             <button onclick="resetInquiryForm()" class="text-xs font-bold text-savanna-900 bg-sand-100 hover:bg-sand-200 px-4 py-2.5 rounded-xl transition-colors">
@@ -730,7 +759,7 @@
                         </span>
                     </div>
                     <p class="text-sm text-gray-600 leading-relaxed max-w-sm">
-                        From wild trails to city roads. A modern Kenyan travel and mobility startup crafting 100% bespoke safaris, photographic expeditions, and executive fleet solutions—never rigid packages.
+                        From wild trails to city roads. Tailor-made Kenyan safari experiences, photographic expeditions, and mobility options shaped around your plans—never rigid packages.
                     </p>
                     <div class="pt-2">
                         <a href="https://wa.me/254768554146?text=Jambo%20Kibe%20on%20Safari!%20I'd%20like%20to%20plan%20a%20custom%20Kenya%20trip%20or%20vehicle%20hire." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-savanna-900 hover:bg-savanna-800 text-white text-xs font-bold px-4 py-3 rounded-xl transition-colors">
@@ -780,7 +809,7 @@
     </footer>
 
     <!-- ==================== FLOATING QUICK-CHAT WIDGET BUTTON & DRAWER ==================== -->
-    <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <div class="fixed bottom-20 right-5 z-50 flex flex-col items-end lg:bottom-5">
         <!-- Floating Mini-Drawer -->
         <div id="floating-chat-drawer" role="dialog" aria-label="Quick chat with Zuri" class="hidden mb-3 w-[calc(100vw-2.5rem)] max-w-[380px] sm:w-[380px] bg-white rounded-3xl border border-sand-200 shadow-2xl overflow-hidden flex flex-col">
             <div class="bg-savanna-900 text-white px-4 py-3.5 flex items-center justify-between">
@@ -842,6 +871,19 @@
         </button>
     </div>
 
+    <nav aria-label="Quick contact" class="mobile-contact-bar fixed inset-x-0 bottom-0 z-40 border-t border-sand-200 bg-white/95 px-3 pt-3 shadow-[0_-8px_24px_rgba(27,48,34,0.12)] backdrop-blur lg:hidden">
+        <div class="mx-auto grid max-w-lg grid-cols-2 gap-2">
+            <a href="#ai-concierge" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-savanna-900 px-3 py-2.5 text-sm font-bold text-white transition-colors hover:bg-savanna-800">
+                <i data-lucide="map" class="h-4 w-4 text-amberwarm-400"></i>
+                Plan a trip
+            </a>
+            <a href="https://wa.me/254768554146?text=Jambo%20Kibe%20on%20Safari!%20I%27d%20like%20to%20plan%20a%20custom%20Kenya%20trip%20or%20vehicle%20hire." target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-3 py-2.5 text-sm font-bold text-white transition-colors hover:bg-emerald-800">
+                <i data-lucide="message-circle" class="h-4 w-4"></i>
+                WhatsApp
+            </a>
+        </div>
+    </nav>
+
     <!-- ==================== JAVASCRIPT: AI & INTERACTIVITY ==================== -->
     <script>
         // Initialize Lucide Icons
@@ -858,6 +900,21 @@
             link.addEventListener('click', () => {
                 mobileMenu.classList.add('hidden');
                 mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+        const mobileContactBar = document.querySelector('.mobile-contact-bar');
+        document.addEventListener('focusin', event => {
+            if (event.target instanceof HTMLElement && event.target.closest('form')) {
+                mobileContactBar.classList.add('is-hidden');
+            }
+        });
+        document.addEventListener('focusout', () => {
+            requestAnimationFrame(() => {
+                const activeElement = document.activeElement;
+                const activeForm = activeElement instanceof HTMLElement ? activeElement.closest('form') : null;
+                if (!activeForm || activeForm.classList.contains('hidden')) {
+                    mobileContactBar.classList.remove('is-hidden');
+                }
             });
         });
 
@@ -1159,6 +1216,9 @@
 
                 if (parsed.travelDates) document.getElementById('inq-dates').value = parsed.travelDates;
                 if (parsed.groupAndVehicle) document.getElementById('inq-group').value = parsed.groupAndVehicle;
+                if (parsed.budgetRange && parsed.budgetRange !== "Not specified") {
+                    document.getElementById('inq-budget').value = parsed.budgetRange;
+                }
                 if (parsed.tripBrief) document.getElementById('inq-brief').value = parsed.tripBrief;
 
                 // Match checkboxes
@@ -1200,6 +1260,7 @@
             const contact = document.getElementById('inq-contact').value.trim();
             const dates = document.getElementById('inq-dates').value.trim();
             const group = document.getElementById('inq-group').value.trim();
+            const budget = document.getElementById('inq-budget').value.trim();
             const brief = document.getElementById('inq-brief').value.trim();
 
             const selectedInterests = Array.from(document.querySelectorAll('#interest-checkboxes input[type="checkbox"]:checked'))
@@ -1210,8 +1271,10 @@
             const waText = encodeURIComponent(
                 `Jambo Kibe on Safari! I would like to make a custom inquiry.\n` +
                 `Name: ${name}\n` +
+                `Contact: ${contact}\n` +
                 `Dates: ${dates || 'Flexible'}\n` +
                 `Group/Fleet: ${group || 'TBD'}\n` +
+                `Budget range: ${budget || 'Not specified'}\n` +
                 `Interests: ${selectedInterests || 'Custom Safari & Mobility'}\n` +
                 `Brief: ${brief}`
             );
