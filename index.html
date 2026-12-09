@@ -117,7 +117,53 @@
                 padding-bottom: calc(4.75rem + env(safe-area-inset-bottom));
             }
         }
+        html[data-theme="dark"] body {
+            background-color: #101913;
+            color: #e5eee7;
+        }
+        html[data-theme="dark"] [class~="bg-white"],
+        html[data-theme="dark"] [class*="bg-sand-50"],
+        html[data-theme="dark"] [class*="bg-sand-100"],
+        html[data-theme="dark"] [class*="bg-sand-200"] {
+            background-color: #17231b !important;
+        }
+        html[data-theme="dark"] [class*="text-gray-"] {
+            color: #c6d1c9 !important;
+        }
+        html[data-theme="dark"] [class*="text-savanna-900"] {
+            color: #e1ece4 !important;
+        }
+        html[data-theme="dark"] [class*="border-sand-200"] {
+            border-color: #314136 !important;
+        }
+        html[data-theme="dark"] input,
+        html[data-theme="dark"] textarea,
+        html[data-theme="dark"] select {
+            color: #e5eee7;
+        }
+        html[data-theme="dark"] input::placeholder,
+        html[data-theme="dark"] textarea::placeholder {
+            color: #9aa89e;
+        }
+        html[data-theme="dark"] dialog {
+            background-color: #17231b;
+            color: #e5eee7;
+        }
     </style>
+    <script>
+        let initialTheme = "system";
+        try {
+            const storedTheme = localStorage.getItem("kibe-theme");
+            if (["light", "dark", "system"].includes(storedTheme)) initialTheme = storedTheme;
+        } catch (error) {
+            console.warn("Could not read the saved theme preference:", error.message);
+        }
+        document.documentElement.dataset.themeChoice = initialTheme;
+        const prefersDarkTheme = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = initialTheme === "system"
+            ? (prefersDarkTheme ? "dark" : "light")
+            : initialTheme;
+    </script>
 </head>
 <body class="antialiased selection:bg-amberwarm-500 selection:text-white">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-savanna-900 focus:shadow-lg">
@@ -144,7 +190,7 @@
                 </a>
 
                 <!-- Desktop Navigation -->
-                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-700">
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-gray-700 lg:gap-3 xl:gap-6">
                     <a href="#experiences" class="hover:text-savanna-900 transition-colors">Experiences</a>
                     <a href="#safari-gallery" class="hover:text-savanna-900 transition-colors">Gallery</a>
                     <a href="#mobility" class="hover:text-savanna-900 transition-colors">Mobility & Fleet</a>
@@ -162,6 +208,9 @@
                         <i data-lucide="sparkles" class="w-4 h-4 text-amberwarm-500"></i>
                         <span>Ask AI Concierge</span>
                     </button>
+                    <button type="button" onclick="openSettings()" aria-label="Open settings" title="Settings" class="hidden lg:inline-flex h-11 w-11 items-center justify-center rounded-xl border border-sand-200 bg-white text-savanna-900 transition-colors hover:bg-sand-50">
+                        <i data-lucide="settings-2" class="h-5 w-5"></i>
+                    </button>
                     <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl border border-sand-200 bg-white text-savanna-900 hover:bg-sand-100">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
@@ -177,8 +226,64 @@
             <a href="#how-it-works" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-800 hover:bg-sand-50">Our approach</a>
             <a href="#ai-concierge" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-amberwarm-600 bg-amberwarm-100/50">AI Concierge</a>
             <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-800 hover:bg-sand-50">Contact</a>
+            <button type="button" onclick="openSettingsFromMobileMenu()" class="block w-full rounded-xl px-4 py-3 text-left text-base font-medium text-gray-800 hover:bg-sand-50">
+                <span class="inline-flex items-center gap-2"><i data-lucide="settings-2" class="h-4 w-4"></i> Settings</span>
+            </button>
         </div>
     </header>
+
+    <dialog id="settings-dialog" aria-labelledby="settings-heading" class="w-[calc(100%-2rem)] max-w-xl rounded-3xl border border-sand-200 bg-white p-0 text-gray-800 shadow-2xl backdrop:bg-savanna-950/60">
+        <div class="max-h-[85vh] overflow-y-auto p-6 sm:p-8">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-terracotta-600">Your preferences</span>
+                    <h2 id="settings-heading" class="mt-1 font-display text-2xl font-extrabold text-savanna-900">Settings</h2>
+                </div>
+                <button id="settings-close-btn" type="button" aria-label="Close settings" class="rounded-xl p-2 text-gray-600 transition-colors hover:bg-sand-100">
+                    <i data-lucide="x" class="h-5 w-5"></i>
+                </button>
+            </div>
+
+            <section class="mt-6 border-b border-sand-200 pb-6" aria-labelledby="theme-heading">
+                <h3 id="theme-heading" class="font-display text-lg font-bold text-savanna-900">Theme</h3>
+                <p class="mt-1 text-sm text-gray-600">Choose a look for this device. When signed in, your choice is also saved to your account.</p>
+                <label for="theme-select" class="mt-4 block text-sm font-semibold text-gray-700">Color theme</label>
+                <select id="theme-select" class="mt-1.5 w-full rounded-xl border border-sand-200 bg-sand-50 px-3.5 py-3 text-sm focus:border-savanna-900 focus:outline-none">
+                    <option value="system">Match device setting</option>
+                    <option value="light">Light</option>
+                    <option value="dark">Dark</option>
+                </select>
+                <p id="theme-feedback" role="status" aria-live="polite" class="mt-2 min-h-5 text-xs text-gray-500"></p>
+            </section>
+
+            <section class="mt-6" aria-labelledby="account-heading">
+                <h3 id="account-heading" class="font-display text-lg font-bold text-savanna-900">Google account</h3>
+                <p class="mt-1 text-sm text-gray-600">Sign in to prefill your inquiry and save trip briefs and preferences on this server.</p>
+                <p class="mt-2 text-xs leading-relaxed text-gray-500">This local prototype stores your Google name/email, theme preference, and saved trip briefs in a local SQLite database. Only save information you are comfortable storing here.</p>
+                <p id="auth-feedback" role="status" aria-live="polite" class="mt-4 text-sm text-gray-600">Checking Google sign-in setup…</p>
+                <div id="google-signin-button" class="mt-3"></div>
+                <div id="signed-in-panel" class="hidden mt-4 rounded-2xl border border-sand-200 bg-sand-50 p-4">
+                    <div class="flex items-start justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wide text-gray-500">Signed in as</p>
+                            <p id="signed-in-name" class="mt-1 font-semibold text-savanna-900"></p>
+                            <p id="signed-in-email" class="text-sm text-gray-600"></p>
+                        </div>
+                        <button id="sign-out-btn" type="button" class="text-sm font-semibold text-terracotta-600 underline underline-offset-2">Sign out</button>
+                    </div>
+                    <div class="mt-5 border-t border-sand-200 pt-4">
+                        <div class="flex items-center justify-between gap-3">
+                            <h4 class="font-semibold text-savanna-900">Saved trip briefs</h4>
+                            <span id="saved-trip-count" class="text-xs text-gray-500"></span>
+                        </div>
+                        <p id="saved-trips-empty" class="mt-2 text-sm text-gray-600">No saved trips yet. Prepare a trip brief and save it from the inquiry form.</p>
+                        <ul id="saved-trips-list" class="mt-3 space-y-2"></ul>
+                    </div>
+                    <button id="delete-account-btn" type="button" class="mt-5 text-xs font-semibold text-red-700 underline underline-offset-2">Delete account and saved trips</button>
+                </div>
+            </section>
+        </div>
+    </dialog>
 
     <!-- ==================== 2. HERO SECTION ==================== -->
     <section id="main-content" tabindex="-1" aria-labelledby="hero-heading" class="relative isolate flex min-h-[calc(100svh-5rem)] items-end overflow-hidden bg-savanna-950 text-white">
@@ -627,6 +732,13 @@
                             <span>Prepare WhatsApp Message</span>
                             <i data-lucide="send-horizontal" class="w-4 h-4 text-amberwarm-500"></i>
                         </button>
+                        <div id="save-trip-action" class="hidden">
+                            <button id="save-trip-btn" type="button" onclick="saveTripDraft()" class="w-full inline-flex items-center justify-center gap-2 rounded-2xl border border-savanna-900 px-6 py-3.5 text-sm font-bold text-savanna-900 transition-colors hover:bg-savanna-50 disabled:cursor-not-allowed disabled:opacity-60">
+                                <i data-lucide="bookmark-plus" class="h-4 w-4"></i>
+                                Save trip to my account
+                            </button>
+                            <p id="save-trip-feedback" role="status" aria-live="polite" class="mt-2 min-h-5 text-center text-xs text-gray-500"></p>
+                        </div>
                     </form>
 
                     <!-- Instant Confirmation State (Hidden initially) -->
@@ -1290,6 +1402,353 @@
             document.getElementById('inquiry-confirmation').classList.add('hidden');
             document.getElementById('official-inquiry-form').classList.remove('hidden');
         }
+
+        const settingsDialog = document.getElementById('settings-dialog');
+        const themeSelect = document.getElementById('theme-select');
+        const googleSignInButton = document.getElementById('google-signin-button');
+        const signedInPanel = document.getElementById('signed-in-panel');
+        const saveTripAction = document.getElementById('save-trip-action');
+        const authFeedback = document.getElementById('auth-feedback');
+        let currentUser = null;
+        let googleClientId = null;
+        let googleIdentityReady = false;
+
+        themeSelect.value = document.documentElement.dataset.themeChoice || 'system';
+
+        async function apiRequest(url, options = {}) {
+            let response;
+            try {
+                response = await fetch(url, {
+                    cache: 'no-store',
+                    credentials: 'same-origin',
+                    ...options
+                });
+            } catch (error) {
+                throw new Error('Could not reach the website server. Check your connection and try again.');
+            }
+
+            let result;
+            try {
+                result = await response.json();
+            } catch (error) {
+                throw new Error('The website server returned an invalid response.');
+            }
+            if (!response.ok) {
+                const requestError = new Error(result.error || `Request failed (${response.status}).`);
+                requestError.status = response.status;
+                throw requestError;
+            }
+            return result;
+        }
+
+        function setAuthFeedback(message, isError = false) {
+            authFeedback.textContent = message;
+            authFeedback.className = `mt-4 text-sm ${isError ? 'text-red-700' : 'text-gray-600'}`;
+        }
+
+        function setThemeFeedback(message, isError = false) {
+            const feedback = document.getElementById('theme-feedback');
+            feedback.textContent = message;
+            feedback.className = `mt-2 min-h-5 text-xs ${isError ? 'text-red-700' : 'text-gray-500'}`;
+        }
+
+        function applyTheme(theme) {
+            const resolvedTheme = theme === 'system'
+                ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+                : theme;
+            document.documentElement.dataset.themeChoice = theme;
+            document.documentElement.dataset.theme = resolvedTheme;
+            document.querySelector('meta[name="theme-color"]').content = resolvedTheme === 'dark' ? '#0F1C14' : '#1B3022';
+            themeSelect.value = theme;
+        }
+
+        async function updateThemePreference() {
+            const theme = themeSelect.value;
+            applyTheme(theme);
+            try {
+                localStorage.setItem('kibe-theme', theme);
+            } catch (error) {
+                console.error('Could not save the theme on this device:', error);
+                setThemeFeedback('The theme changed, but this browser could not save the preference.', true);
+                return;
+            }
+
+            if (!currentUser) {
+                setThemeFeedback('Theme saved on this device.');
+                return;
+            }
+
+            setThemeFeedback('Saving theme to your account…');
+            try {
+                await apiRequest('/api/me', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ theme })
+                });
+                currentUser.theme = theme;
+                setThemeFeedback('Theme saved to your account.');
+            } catch (error) {
+                setThemeFeedback(`Theme saved on this device, but not to your account: ${error.message}`, true);
+            }
+        }
+
+        function openSettings() {
+            if (!settingsDialog.open) settingsDialog.showModal();
+        }
+
+        function openSettingsFromMobileMenu() {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            openSettings();
+        }
+
+        document.getElementById('settings-close-btn').addEventListener('click', () => settingsDialog.close());
+        settingsDialog.addEventListener('click', event => {
+            if (event.target === settingsDialog) settingsDialog.close();
+        });
+        themeSelect.addEventListener('change', updateThemePreference);
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+            if (themeSelect.value === 'system') applyTheme('system');
+        });
+
+        function updateAccountPanels() {
+            const isSignedIn = Boolean(currentUser);
+            signedInPanel.classList.toggle('hidden', !isSignedIn);
+            googleSignInButton.classList.toggle('hidden', isSignedIn || !googleIdentityReady);
+            saveTripAction.classList.toggle('hidden', !isSignedIn);
+
+            if (isSignedIn) {
+                document.getElementById('signed-in-name').textContent = currentUser.name;
+                document.getElementById('signed-in-email').textContent = currentUser.email;
+                document.getElementById('inq-name').value ||= currentUser.name;
+                document.getElementById('inq-contact').value ||= currentUser.email;
+            }
+        }
+
+        async function loadSavedTrips() {
+            if (!currentUser) return;
+            const result = await apiRequest('/api/trips');
+            const list = document.getElementById('saved-trips-list');
+            const emptyState = document.getElementById('saved-trips-empty');
+            list.replaceChildren();
+            document.getElementById('saved-trip-count').textContent = `${result.trips.length} saved`;
+            emptyState.classList.toggle('hidden', result.trips.length > 0);
+
+            for (const trip of result.trips) {
+                const item = document.createElement('li');
+                item.className = 'flex items-center justify-between gap-3 rounded-xl border border-sand-200 bg-white p-3';
+
+                const loadButton = document.createElement('button');
+                loadButton.type = 'button';
+                loadButton.className = 'min-w-0 flex-1 text-left';
+                const title = document.createElement('span');
+                title.className = 'block truncate text-sm font-semibold text-savanna-900';
+                title.textContent = trip.title;
+                const details = document.createElement('span');
+                details.className = 'mt-0.5 block text-xs text-gray-500';
+                details.textContent = [trip.travelDates, trip.interests.join(', ')].filter(Boolean).join(' • ') || 'Custom Kenya trip';
+                loadButton.append(title, details);
+                loadButton.addEventListener('click', () => loadSavedTrip(trip));
+
+                const deleteButton = document.createElement('button');
+                deleteButton.type = 'button';
+                deleteButton.className = 'shrink-0 rounded-lg px-2 py-1 text-xs font-semibold text-red-700 hover:bg-red-50';
+                deleteButton.textContent = 'Delete';
+                deleteButton.setAttribute('aria-label', `Delete ${trip.title}`);
+                deleteButton.addEventListener('click', () => deleteSavedTrip(trip));
+                item.append(loadButton, deleteButton);
+                list.append(item);
+            }
+        }
+
+        function loadSavedTrip(trip) {
+            document.getElementById('inq-dates').value = trip.travelDates;
+            document.getElementById('inq-group').value = trip.groupAndVehicle;
+            document.getElementById('inq-budget').value = trip.budgetRange;
+            document.getElementById('inq-brief').value = trip.tripBrief;
+            document.querySelectorAll('#interest-checkboxes input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = trip.interests.includes(checkbox.value);
+            });
+            resetInquiryForm();
+            settingsDialog.close();
+            document.getElementById('inquiry-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        async function deleteSavedTrip(trip) {
+            if (!window.confirm(`Delete the saved trip "${trip.title}"?`)) return;
+            try {
+                await apiRequest(`/api/trips/${encodeURIComponent(trip.id)}`, { method: 'DELETE' });
+                await loadSavedTrips();
+                setAuthFeedback('Saved trip deleted.');
+            } catch (error) {
+                setAuthFeedback(error.message, true);
+            }
+        }
+
+        async function saveTripDraft() {
+            if (!currentUser) {
+                openSettings();
+                setAuthFeedback('Sign in with Google before saving a trip.');
+                return;
+            }
+
+            const form = document.getElementById('official-inquiry-form');
+            if (!form.reportValidity()) return;
+
+            const button = document.getElementById('save-trip-btn');
+            const feedback = document.getElementById('save-trip-feedback');
+            button.disabled = true;
+            feedback.textContent = 'Saving your trip…';
+            const interests = Array.from(document.querySelectorAll('#interest-checkboxes input[type="checkbox"]:checked'))
+                .map(checkbox => checkbox.value);
+
+            try {
+                const result = await apiRequest('/api/trips', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        travelDates: document.getElementById('inq-dates').value.trim(),
+                        groupAndVehicle: document.getElementById('inq-group').value.trim(),
+                        budgetRange: document.getElementById('inq-budget').value.trim(),
+                        interests,
+                        tripBrief: document.getElementById('inq-brief').value.trim()
+                    })
+                });
+                feedback.textContent = `Saved "${result.trip.title}" to your account.`;
+                await loadSavedTrips();
+            } catch (error) {
+                feedback.textContent = `Could not save this trip: ${error.message}`;
+            } finally {
+                button.disabled = false;
+            }
+        }
+
+        function renderGoogleButton() {
+            if (!window.google?.accounts?.id || !googleClientId) return;
+            if (!googleIdentityReady) {
+                window.google.accounts.id.initialize({
+                    client_id: googleClientId,
+                    callback: handleGoogleCredential,
+                    auto_select: false,
+                    cancel_on_tap_outside: true
+                });
+                googleIdentityReady = true;
+            }
+            googleSignInButton.replaceChildren();
+            window.google.accounts.id.renderButton(googleSignInButton, {
+                theme: document.documentElement.dataset.theme === 'dark' ? 'filled_black' : 'outline',
+                size: 'large',
+                shape: 'pill',
+                text: 'continue_with',
+                width: 240
+            });
+            googleSignInButton.classList.toggle('hidden', Boolean(currentUser));
+        }
+
+        async function handleGoogleCredential(response) {
+            setAuthFeedback('Verifying your Google account…');
+            try {
+                const result = await apiRequest('/api/auth/google', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ credential: response.credential })
+                });
+                currentUser = result.user;
+                applyTheme(currentUser.theme);
+                try {
+                    localStorage.setItem('kibe-theme', currentUser.theme);
+                } catch (error) {
+                    console.error('Could not sync the account theme to this device:', error);
+                }
+                updateAccountPanels();
+                setAuthFeedback(`Signed in as ${currentUser.email}.`);
+                await loadSavedTrips();
+                renderGoogleButton();
+            } catch (error) {
+                setAuthFeedback(error.message, true);
+            }
+        }
+
+        async function loadGoogleSignIn() {
+            try {
+                const config = await apiRequest('/api/config');
+                googleClientId = config.googleClientId;
+                if (!googleClientId) {
+                    setAuthFeedback('Google sign-in is not configured on the server. Set GOOGLE_CLIENT_ID in its environment, restart it, and add this site URL to your Google OAuth authorized JavaScript origins.', true);
+                    return;
+                }
+
+                setAuthFeedback('Loading Google sign-in…');
+                const script = document.createElement('script');
+                script.src = 'https://accounts.google.com/gsi/client';
+                script.async = true;
+                script.defer = true;
+                script.onload = () => {
+                    renderGoogleButton();
+                    setAuthFeedback(currentUser ? `Signed in as ${currentUser.email}.` : 'Sign in with Google to prefill inquiries and save trip briefs.');
+                };
+                script.onerror = () => setAuthFeedback('Google sign-in could not load. Check your connection and try again.', true);
+                document.head.append(script);
+            } catch (error) {
+                setAuthFeedback(error.message, true);
+            }
+        }
+
+        async function restoreSignedInUser() {
+            try {
+                const result = await apiRequest('/api/me');
+                currentUser = result.user;
+                applyTheme(currentUser.theme);
+                try {
+                    localStorage.setItem('kibe-theme', currentUser.theme);
+                } catch (error) {
+                    console.error('Could not sync the account theme to this device:', error);
+                }
+                updateAccountPanels();
+                setAuthFeedback(`Signed in as ${currentUser.email}.`);
+                await loadSavedTrips();
+            } catch (error) {
+                if (error.status !== 401) setAuthFeedback(error.message, true);
+                updateAccountPanels();
+            }
+        }
+
+        async function signOut() {
+            try {
+                await apiRequest('/api/auth/logout', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: '{}'
+                });
+                currentUser = null;
+                updateAccountPanels();
+                document.getElementById('saved-trips-list').replaceChildren();
+                document.getElementById('saved-trips-empty').classList.remove('hidden');
+                setAuthFeedback('You are signed out. Your saved trips remain in your account.');
+            } catch (error) {
+                setAuthFeedback(error.message, true);
+            }
+        }
+
+        async function deleteAccountData() {
+            if (!window.confirm('Delete your account and all saved trip briefs from this server? This cannot be undone.')) return;
+            try {
+                await apiRequest('/api/me', { method: 'DELETE' });
+                currentUser = null;
+                updateAccountPanels();
+                document.getElementById('saved-trips-list').replaceChildren();
+                document.getElementById('saved-trip-count').textContent = '';
+                document.getElementById('saved-trips-empty').classList.remove('hidden');
+                setAuthFeedback('Your account and saved trip briefs were deleted.');
+            } catch (error) {
+                setAuthFeedback(error.message, true);
+            }
+        }
+
+        document.getElementById('sign-out-btn').addEventListener('click', signOut);
+        document.getElementById('delete-account-btn').addEventListener('click', deleteAccountData);
+        loadGoogleSignIn();
+        restoreSignedInUser();
     </script>
 </body>
 </html>

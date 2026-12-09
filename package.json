@@ -1,0 +1,12 @@
+{
+  "name": "kibe-on-safari",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0 <27.0.0"
+  }
+}
