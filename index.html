@@ -133,6 +133,9 @@
         html[data-theme="dark"] [class*="text-savanna-900"] {
             color: #e1ece4 !important;
         }
+        html[data-theme="dark"] .brand-accent {
+            color: #b8c781 !important;
+        }
         html[data-theme="dark"] [class*="border-sand-200"] {
             border-color: #314136 !important;
         }
@@ -175,18 +178,18 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
                 <!-- Brand Logo -->
-                <a href="#" class="flex items-center gap-2 sm:gap-3 group">
-                    <div class="w-10 h-10 shrink-0 rounded-2xl bg-sand-100 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-                        <img src="/assets/images/kibe-logo-icon.png?v=3" alt="" class="w-10 h-10 object-contain">
-                    </div>
-                    <div>
-                        <span class="font-display font-extrabold text-xl tracking-tight text-savanna-900 block leading-none">
-                            KIBE <span class="text-terracotta-500">ON SAFARI</span>
+                <a href="#" class="group flex min-w-0 items-center gap-2 sm:gap-3">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-savanna-900 shadow-sm transition-transform group-hover:scale-[1.03] sm:h-12 sm:w-12 sm:rounded-2xl">
+                        <img src="/assets/images/kibe-logo-icon.png?v=4" alt="" class="h-full w-full object-contain" style="filter: brightness(0) saturate(100%) invert(72%) sepia(20%) saturate(700%) hue-rotate(24deg) brightness(90%) contrast(88%);">
+                    </span>
+                    <span class="min-w-0">
+                        <span class="block whitespace-nowrap font-display text-sm font-extrabold leading-none tracking-tight text-savanna-900 sm:text-xl">
+                            KIBE <span class="brand-accent" style="color: #687a3e;">ON SAFARI</span>
                         </span>
-                        <span class="text-[10px] sm:text-[11px] font-medium tracking-wider uppercase text-gray-500 mt-1 block">
-                            From Wild Trails to City Roads
+                        <span class="mt-1 block whitespace-nowrap text-[7px] font-semibold uppercase tracking-[0.06em] text-gray-500 sm:text-[10px] sm:tracking-[0.15em]">
+                            Explore • Discover • Connect
                         </span>
-                    </div>
+                    </span>
                 </a>
 
                 <!-- Desktop Navigation -->
@@ -203,15 +206,20 @@
                 </nav>
 
                 <!-- Primary CTA & Mobile Menu Button -->
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <button onclick="scrollToConcierge()" class="inline-flex items-center gap-2 bg-savanna-900 hover:bg-savanna-800 text-white text-xs sm:text-sm font-semibold px-3 sm:px-5 py-3 rounded-2xl shadow-sm hover:shadow-md transition-all active:scale-95">
+                <div class="flex shrink-0 items-center gap-1 sm:gap-2">
+                    <button type="button" onclick="scrollToConcierge()" aria-label="Ask AI Concierge" title="Ask AI Concierge" class="inline-flex h-9 w-9 items-center justify-center gap-2 rounded-xl bg-savanna-900 px-0 py-0 text-xs font-semibold text-white shadow-sm transition-all hover:bg-savanna-800 hover:shadow-md active:scale-95 sm:h-auto sm:w-auto sm:rounded-2xl sm:px-5 sm:py-3 sm:text-sm">
                         <i data-lucide="sparkles" class="w-4 h-4 text-amberwarm-500"></i>
-                        <span>Ask AI Concierge</span>
+                        <span class="hidden sm:inline">Ask AI Concierge</span>
                     </button>
-                    <button type="button" onclick="openSettings()" aria-label="Open settings" title="Settings" class="hidden lg:inline-flex h-11 w-11 items-center justify-center rounded-xl border border-sand-200 bg-white text-savanna-900 transition-colors hover:bg-sand-50">
+                    <button id="account-action-btn" type="button" onclick="openSettings()" aria-label="Sign in with Google" title="Sign in" aria-haspopup="dialog" class="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-2 rounded-xl border border-sand-200 bg-white px-0 text-savanna-900 transition-colors hover:bg-sand-50 sm:h-11 sm:w-auto sm:px-3">
+                        <i id="account-action-icon" data-lucide="user-round" class="h-4 w-4 shrink-0"></i>
+                        <span id="account-action-avatar" aria-hidden="true" class="hidden h-6 w-6 items-center justify-center rounded-full bg-savanna-900 text-[10px] font-bold text-white"></span>
+                        <span id="account-action-label" class="hidden xl:inline">Sign in</span>
+                    </button>
+                    <button type="button" onclick="openSettings()" aria-label="Open settings" title="Settings" class="hidden h-11 w-11 items-center justify-center rounded-xl border border-sand-200 bg-white text-savanna-900 transition-colors hover:bg-sand-50 xl:inline-flex">
                         <i data-lucide="settings-2" class="h-5 w-5"></i>
                     </button>
-                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl border border-sand-200 bg-white text-savanna-900 hover:bg-sand-100">
+                    <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-controls="mobile-menu" aria-expanded="false" class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-sand-200 bg-white text-savanna-900 hover:bg-sand-100 lg:hidden">
                         <i data-lucide="menu" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -227,7 +235,7 @@
             <a href="#ai-concierge" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-amberwarm-600 bg-amberwarm-100/50">AI Concierge</a>
             <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-gray-800 hover:bg-sand-50">Contact</a>
             <button type="button" onclick="openSettingsFromMobileMenu()" class="block w-full rounded-xl px-4 py-3 text-left text-base font-medium text-gray-800 hover:bg-sand-50">
-                <span class="inline-flex items-center gap-2"><i data-lucide="settings-2" class="h-4 w-4"></i> Settings</span>
+                <span class="inline-flex items-center gap-2"><i data-lucide="user-round-cog" class="h-4 w-4"></i> <span id="mobile-account-label">Sign in / Settings</span></span>
             </button>
         </div>
     </header>
@@ -863,11 +871,14 @@
                 <!-- Brand Col -->
                 <div class="md:col-span-5 space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-2xl bg-sand-50 flex items-center justify-center">
-                            <img src="/assets/images/kibe-logo-icon.png?v=3" alt="" class="w-10 h-10 object-contain">
-                        </div>
-                        <span class="font-display font-extrabold text-xl text-savanna-900">
-                            KIBE <span class="text-terracotta-500">ON SAFARI</span>
+                        <span class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-savanna-900">
+                            <img src="/assets/images/kibe-logo-icon.png?v=4" alt="" class="h-full w-full object-contain" style="filter: brightness(0) saturate(100%) invert(72%) sepia(20%) saturate(700%) hue-rotate(24deg) brightness(90%) contrast(88%);">
+                        </span>
+                        <span>
+                            <span class="block font-display text-xl font-extrabold leading-none text-savanna-900">
+                                KIBE <span class="brand-accent" style="color: #687a3e;">ON SAFARI</span>
+                            </span>
+                            <span class="mt-1 block text-[10px] font-semibold uppercase tracking-[0.15em] text-gray-500">Explore • Discover • Connect</span>
                         </span>
                     </div>
                     <p class="text-sm text-gray-600 leading-relaxed max-w-sm">
@@ -1406,6 +1417,11 @@
         const settingsDialog = document.getElementById('settings-dialog');
         const themeSelect = document.getElementById('theme-select');
         const googleSignInButton = document.getElementById('google-signin-button');
+        const accountActionButton = document.getElementById('account-action-btn');
+        const accountActionIcon = document.getElementById('account-action-icon');
+        const accountActionAvatar = document.getElementById('account-action-avatar');
+        const accountActionLabel = document.getElementById('account-action-label');
+        const mobileAccountLabel = document.getElementById('mobile-account-label');
         const signedInPanel = document.getElementById('signed-in-panel');
         const saveTripAction = document.getElementById('save-trip-action');
         const authFeedback = document.getElementById('auth-feedback');
@@ -1516,6 +1532,31 @@
             signedInPanel.classList.toggle('hidden', !isSignedIn);
             googleSignInButton.classList.toggle('hidden', isSignedIn || !googleIdentityReady);
             saveTripAction.classList.toggle('hidden', !isSignedIn);
+            accountActionIcon.classList.toggle('hidden', isSignedIn);
+            accountActionAvatar.classList.toggle('hidden', !isSignedIn);
+            accountActionAvatar.classList.toggle('inline-flex', isSignedIn);
+            accountActionLabel.textContent = isSignedIn
+                ? (currentUser.name.trim().split(/\s+/)[0] || 'Profile')
+                : 'Sign in';
+            mobileAccountLabel.textContent = isSignedIn ? 'Profile & Settings' : 'Sign in / Settings';
+
+            if (isSignedIn) {
+                const initials = currentUser.name
+                    .trim()
+                    .split(/\s+/)
+                    .filter(Boolean)
+                    .slice(0, 2)
+                    .map(part => part[0])
+                    .join('')
+                    .toUpperCase();
+                accountActionAvatar.textContent = initials;
+            }
+
+            accountActionButton.setAttribute(
+                'aria-label',
+                isSignedIn ? `Open ${currentUser.name}'s profile and settings` : 'Sign in with Google'
+            );
+            accountActionButton.title = isSignedIn ? `Signed in as ${currentUser.email}` : 'Sign in';
 
             if (isSignedIn) {
                 document.getElementById('signed-in-name').textContent = currentUser.name;
